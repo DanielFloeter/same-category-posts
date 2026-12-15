@@ -383,6 +383,7 @@ Thumbnails wiederholt — alte und neue Fassung weiter byte-gleich.
 | Verzeichnis | Art | Braucht | Status |
 |---|---|---|---|
 | `tests/unit/` | Unit-Tests ohne WordPress | nur PHP + PHPUnit | lauffähig |
+| `tests/wp/` | Tests mit der WordPress-Testsuite (`tests/local/run.sh`) | MySQL, lädt Testsuite und PHPUnit beim ersten Lauf | lauffähig, bisher nur Page-Builder |
 
 Die alten WordPress-Integrationstests sind gelöscht (Phase 2). Sie waren nicht
 mehr gültig: `test-main.php` instanziierte `SameCategoryPosts`, die Klasse heißt
@@ -395,6 +396,12 @@ Render-Kern —, kein automatisches Netz mehr. Die Byte-Gleichheit in Phase 1
 wurde mit einem Lauf gegen WordPress-Attrappen nachgewiesen, der außerhalb des
 Repos liegt. Offen: ob dieser Harness als `tests/characterization/`
 aufgenommen wird oder eine echte Integrationssuite neu aufgesetzt wird.
+
+Seit Dezember 2026 gibt es wieder eine WordPress-Suite: `tests/wp/` mit dem
+Runner aus `tests/local/` (übernommen von Category Posts Widget). Sie prüft
+bisher nur die Page-Builder: Ausgabe so, wie Beaver Builder und SiteOrigin das
+Widget aufrufen, und die Hooks der Builder-Editoren. Der Render-Kern selbst ist
+dort noch nicht abgedeckt.
 
 ### 5.2 Was ohne WordPress testbar ist — und was nicht
 

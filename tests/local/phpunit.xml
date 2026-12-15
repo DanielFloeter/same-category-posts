@@ -1,0 +1,11 @@
+<phpunit
+    bootstrap="bootstrap.php"
+    backupGlobals="false"
+    colors="true"
+    >
+    <testsuites>
+        <testsuite name="same-category-posts">
+            <directory prefix="test-" suffix=".php">../wp</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

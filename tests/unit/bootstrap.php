@@ -2,8 +2,8 @@
 /**
  * Bootstrap for the WordPress-free unit test suite.
  *
- * Only loads files that have no WordPress dependency. Everything that needs
- * WordPress is tested by hand for now; see plan.md, section 5.
+ * Only loads files that have no WordPress dependency. Tests which need
+ * WordPress are in tests/wp/ and run with tests/local/run.sh.
  *
  * @package samePosts
  */

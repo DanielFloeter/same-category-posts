@@ -9,8 +9,8 @@
     >
     <testsuites>
         <!--
-            The WordPress-free unit suite. Everything that needs WordPress is
-            tested by hand for now; see plan.md, section 5.
+            The WordPress-free unit suite. Tests which need WordPress are in
+            tests/wp/ and run with tests/local/run.sh; see plan.md, section 5.
         -->
         <testsuite name="unit">
             <directory suffix="Test.php">tests/unit</directory>
