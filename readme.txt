@@ -105,6 +105,10 @@ The list is built from the terms the post is saved with. A post that has no cate
 
 == Changelog ==
 
+= 1.2.2 - not released =
+* Widget form works in the Elementor, Beaver Builder and SiteOrigin editors
+* Bugfix Plugin CSS changed theme elements outside of the widget
+
 = 1.2.1 - September 23 2026  =
 * Block preview on new or unsaved post pages
 * Block preview hint on pages without categories
