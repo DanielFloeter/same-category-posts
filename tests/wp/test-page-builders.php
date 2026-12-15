@@ -207,6 +207,12 @@ class testPageBuilderEditors extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( '.same-category-widget-cont h4', $this->printed( 'wp_head' ) );
 	}
 
+	public function testExclusionListsAreNotOneLineHigh() {
+		// Elementor sets every select to 27px, the lists need room for several terms.
+		$css = $this->printed( 'elementor/editor/wp_head' );
+		$this->assertMatchesRegularExpression( '/\.same-category-widget-cont select\[multiple\] \{[^}]*height: auto;[^}]*min-height: 7em;/', $css );
+	}
+
 	public function testSiteOriginPrintsTheFormStyles() {
 		$this->assertStringContainsString( '.same-category-widget-cont h4', $this->printed( 'siteorigin_panel_enqueue_admin_scripts' ) );
 	}

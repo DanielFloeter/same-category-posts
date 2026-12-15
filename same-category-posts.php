@@ -98,6 +98,11 @@ function admin_styles() {
 .same-category-widget-cont > div.open {
 	display:block;
 }	
+<?php // the exclusion lists: builders like Elementor give every select one line height. ?>
+.same-category-widget-cont select[multiple] {
+	height: auto;
+	min-height: 7em;
+}
 <?php //disable taxterms?>
 select[disabled] {
     background: #ececec !important;
