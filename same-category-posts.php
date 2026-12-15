@@ -112,6 +112,108 @@ select[disabled] option {
 
 add_action( 'admin_print_styles-widgets.php', __NAMESPACE__.'\admin_styles' );
 
+// SiteOrigin Page Builder shows the widget form on post.php.
+add_action( 'siteorigin_panel_enqueue_admin_scripts', __NAMESPACE__.'\admin_styles' );
+
+/**
+ * Enqueue the widget form script in the Elementor editor.
+ *
+ * Elementor shows the widget form in its own editor page, which does not fire
+ * admin_enqueue_scripts and does not trigger widget-added when the form is loaded.
+ *
+ * @return void
+ */
+function elementor_editor_scripts() {
+	same_category_posts_admin_scripts( '' );
+	wp_add_inline_script( 'same_category-posts-admin-js', elementor_form_loaded_script() );
+}
+add_action( 'elementor/editor/after_enqueue_scripts', __NAMESPACE__.'\elementor_editor_scripts' );
+add_action( 'elementor/editor/wp_head', __NAMESPACE__.'\admin_styles' );
+
+/**
+ * JS which triggers widget-added, when Elementor has loaded the widget form,
+ * so that the handlers of the widgets page set up the form.
+ *
+ * @return string The JS code.
+ */
+function elementor_form_loaded_script() {
+	$hook = 'panel/widgets/wp-widget-same-category-posts/controls/wp_widget/loaded';
+	return '(function () {
+	function formLoaded( view ) {
+		jQuery( document ).trigger( "widget-added", [ view.ui.form ] );
+	}
+	function register() {
+		elementor.hooks.addAction( ' . wp_json_encode( $hook, JSON_UNESCAPED_SLASHES ) . ', formLoaded );
+	}
+	if ( window.elementor && window.elementor.hooks ) {
+		register();
+	} else {
+		jQuery( window ).on( "elementor:init", register );
+	}
+})();';
+}
+
+/**
+ * Whether the current request is the top level UI of the Beaver Builder editor.
+ *
+ * Beaver Builder shows the settings forms there, outside of the iframe with the
+ * page, and loads only the scripts enqueued on fl_builder_ui_enqueue_scripts.
+ *
+ * @return bool
+ */
+function is_beaver_builder_ui() {
+	return class_exists( 'FLBuilderUIIFrame' ) && \FLBuilderUIIFrame::is_ui_request();
+}
+
+/**
+ * Enqueue the widget form scripts in the Beaver Builder editor.
+ */
+function beaver_builder_ui_scripts() {
+	same_category_posts_admin_scripts( '' );
+	wp_add_inline_script( 'same_category-posts-admin-js', beaver_form_opened_script() );
+}
+add_action( 'fl_builder_ui_enqueue_scripts', __NAMESPACE__ . '\beaver_builder_ui_scripts' );
+
+/**
+ * Add the widget form styles in the Beaver Builder editor.
+ */
+function beaver_builder_ui_styles() {
+	if ( is_beaver_builder_ui() ) {
+		admin_styles();
+	}
+}
+add_action( 'wp_head', __NAMESPACE__ . '\beaver_builder_ui_styles' );
+
+/**
+ * JS which triggers widget-added, when Beaver Builder has shown the widget form,
+ * so that the handlers of the widgets page set up the form. Beaver Builder has no
+ * event for it in the window of the form, so watch the document for the form.
+ *
+ * @return string The JS code.
+ */
+function beaver_form_opened_script() {
+	return '(function () {
+	function init( root ) {
+		jQuery( root ).find( ".same-category-widget-cont" ).addBack( ".same-category-widget-cont" ).each( function () {
+			if ( this.hasAttribute( "data-form-ready" ) ) {
+				return;
+			}
+			this.setAttribute( "data-form-ready", "1" );
+			jQuery( document ).trigger( "widget-added", [ jQuery( this ).parent() ] );
+		} );
+	}
+	new MutationObserver( function ( mutations ) {
+		mutations.forEach( function ( mutation ) {
+			mutation.addedNodes.forEach( function ( node ) {
+				if ( 1 === node.nodeType ) {
+					init( node );
+				}
+			} );
+		} );
+	} ).observe( document.body, { childList: true, subtree: true } );
+})();';
+}
+
 /**
  * Related Posts Widget Class
  *

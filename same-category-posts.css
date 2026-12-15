@@ -1,14 +1,18 @@
 /*
 Default CSS Styles for Same Category Posts plugin
+
+The generic class names (.post-title, .post-date, ...) are also used by themes,
+so they only apply inside a list item of the plugin. :where() keeps the
+specificity of a single class, so CSS of themes and sites still overrides them.
 */
 
 .same-category-post-current,
-.post-date,
+:where(.same-category-post-item) .post-date,
 .same-category-post-comment-num {
     font-size: 12px;
 }
 
-.post-title {
+:where(.same-category-post-item) .post-title {
     font-size: 15px;
     font-weight: bold;
 }
@@ -18,12 +22,12 @@ Default CSS Styles for Same Category Posts plugin
     text-transform: uppercase;
 }
 
-.post-date {
+:where(.same-category-post-item) .post-date {
     font-style: italic;
     margin-bottom: 10px;
 }
 
-.cat-post-author {
+:where(.same-category-post-item) .cat-post-author {
     margin-bottom: 0;
 }
 
@@ -36,11 +40,11 @@ Default CSS Styles for Same Category Posts plugin
     margin: 5px 10px 5px 0;
 }
 
-.more-link {
+:where(.same-category-post-item) .more-link {
     display: inline;
 }
 
-.post-entry {
+:where(.same-category-post-item) .post-entry {
     overflow: hidden;
     padding: 0 0 5px 0;
 }

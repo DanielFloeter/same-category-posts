@@ -98,7 +98,7 @@ jQuery(document).ready(function() {
     });
 
     // needed to reassign click handlers after widget refresh
-    jQuery(document).on('widget-added widget-updated', function(root, element) { // for customize and after save on widgets page
+    jQuery(document).on('widget-added widget-updated panelsopen', function(root, element) { // for customize and after save on widgets page, panelsopen for SiteOrigin Page Builder
         jQuery('.same-category-widget-cont h4').off('click').on('click', function() {
             // toggle panel open/close
             scpwp_namespace.clickHandler(this);
