@@ -5,7 +5,7 @@ Tags: related posts, same category, category posts, posts block, custom post typ
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later 
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -105,8 +105,8 @@ The list is built from the terms the post is saved with. A post that has no cate
 
 == Changelog ==
 
-= 1.2.2 - not released =
-* Widget form works in the Elementor, Beaver Builder and SiteOrigin editors
+= 1.2.2 - December 20 2026  =
+* Widget UI works in the Elementor, Beaver Builder and SiteOrigin editors
 * Bugfix Plugin CSS changed theme elements outside of the widget
 
 = 1.2.1 - September 23 2026  =
